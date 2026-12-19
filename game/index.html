@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Run — Sunset Ring Courier</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1a0f2e; overflow: hidden;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #fff7ea; }
+  #stage { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center;
+    justify-content: center; background: rgba(24, 8, 38, .38); z-index: 5; }
+  .overlay[hidden] { display: none; }
+  .panel { width: min(760px, 92vw); padding: 30px 38px 26px; border-radius: 22px;
+    background: linear-gradient(160deg, rgba(43,16,64,.92), rgba(94,28,52,.90));
+    border: 2px solid rgba(255,196,110,.65);
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25);
+    text-align: center; }
+  .kicker { letter-spacing: .42em; font-size: 13px; font-weight: 700; color: #ffc46e; }
+  h1 { font-size: 64px; line-height: 1.02; letter-spacing: .02em; margin: 6px 0 2px;
+    background: linear-gradient(90deg, #ffe9b0, #ffb347 45%, #ff6e7f);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: none; }
+  .sub { font-size: 19px; color: #ffe3c2; margin-bottom: 18px; }
+  .missions { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; }
+  .mission { flex: 1; cursor: pointer; border-radius: 14px; padding: 14px 10px 12px;
+    background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.22);
+    color: #fff7ea; font: inherit; transition: transform .12s, border-color .12s; }
+  .mission:hover { transform: translateY(-2px); }
+  .mission.sel { border-color: #ffc46e; background: rgba(255,160,60,.20); }
+  .mission b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .mission span { font-size: 13.5px; line-height: 1.35; color: #ffd9ae; display: block; }
+  #startBtn, .bigbtn { cursor: pointer; border: 0; border-radius: 999px; font: inherit;
+    font-size: 23px; font-weight: 800; letter-spacing: .06em; color: #3a1400;
+    padding: 14px 52px; background: linear-gradient(90deg, #ffd76e, #ff9a3d);
+    box-shadow: 0 8px 26px rgba(255,140,40,.45); }
+  #startBtn:hover, .bigbtn:hover { filter: brightness(1.07); }
+  .keys { margin-top: 18px; font-size: 15px; line-height: 1.9; color: #ffe3c2; }
+  .keys b { display: inline-block; min-width: 26px; padding: 1px 8px; margin: 0 2px;
+    border-radius: 6px; background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.35); border-bottom-width: 3px;
+    font-size: 13.5px; color: #fff; }
+  #endTitle { font-size: 52px; }
+  #endStats { font-size: 20px; line-height: 1.65; margin: 10px 0 20px; color: #ffe3c2; }
+  #endStats .grade { font-size: 74px; font-weight: 900; color: #ffd76e; line-height: 1.1; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game" width="1280" height="720"></canvas></div>
+
+<div class="overlay" id="menu">
+  <div class="panel">
+    <div class="kicker">SUNSET RING COURIER</div>
+    <h1>EMBER RUN</h1>
+    <div class="sub">Thread 12 golden rings over the archipelago, dodge the storm
+      cells, then bring her home to the island runway.</div>
+    <div class="missions" id="missions">
+      <button class="mission sel" data-mission="calm"><b>Calm Courier</b>
+        <span>Gentle winds, full tank.<br>Learn the route.</span></button>
+      <button class="mission" data-mission="rush"><b>Sunset Rush</b>
+        <span>Beat the light: tighter fuel,<br>double ring points.</span></button>
+      <button class="mission" data-mission="storm"><b>Storm Post</b>
+        <span>More storm cells, rough air,<br>biggest score bonus.</span></button>
+    </div>
+    <button id="startBtn">TAKE OFF</button>
+    <div class="keys">
+      <b>A</b><b>D</b> bank &nbsp; <b>W</b><b>S</b> pitch &nbsp; mouse steers too<br>
+      <b>Shift</b>/<b>Ctrl</b> throttle &nbsp; <b>Space</b> boost &nbsp;
+      <b>P</b> pause &nbsp; <b>R</b> restart &nbsp; <b>M</b> mute
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="panel">
+    <div class="kicker" id="endKicker">FLIGHT COMPLETE</div>
+    <h1 id="endTitle">Delivered!</h1>
+    <div id="endStats"></div>
+    <button class="bigbtn" id="againBtn">FLY AGAIN (R)</button>
+  </div>
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
